@@ -8,12 +8,12 @@ export default function WhatsAppFloating() {
   const whatsappUrl = getWhatsAppUrl(message);
 
   return (
-    <div className="fixed bottom-6 right-6 z-50">
+    <div className="fixed bottom-4 right-4 z-50 md:bottom-6 md:right-6">
       <m.a
         href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="group relative flex cursor-pointer items-center justify-center rounded-full bg-emerald-500 p-4 text-white shadow-lg shadow-emerald-500/30 transition-colors hover:bg-emerald-600"
+        className="group relative flex cursor-pointer items-center justify-center rounded-full bg-emerald-500 p-3.5 text-white shadow-lg shadow-emerald-500/30 transition-colors hover:bg-emerald-600 md:p-4"
         whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.95 }}
         aria-label="Contact Jai Hind NRI Properties on WhatsApp"
