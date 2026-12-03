@@ -1,8 +1,8 @@
 {
-  "name": "jaihind-nri-site",
-  "compatibility_date": "2026-12-03",
+  "name": "jai-hind-nri",
+  "compatibility_date": "2026-01-01",
   "assets": {
     "directory": "./dist",
-    "html_handling": "auto-trailing-slash"
+    "not_found_handling": "404-page"
   }
 }
