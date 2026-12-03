@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+/* Fonts are served from public/fonts (latin subset): Inter for text and headings, Playfair Display italic for accent words */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/inter-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/playfair-display-italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-gold-50: #faf7f2;
+  --color-gold-100: #f4ebd9;
+  --color-gold-200: #e7d3b2;
+  --color-gold-300: #d7b786;
+  --color-gold-400: #c5985b;
+  --color-gold-500: #c5a880; /* Core Premium Accent Gold */
+  --color-gold-600: #af834a;
+  --color-gold-700: #8f6637;
+  --color-gold-800: #6e4d27;
+  --color-gold-900: #4e3419;
+
+  --color-navy-50: #f4f6fa;
+  --color-navy-100: #e5ebf4;
+  --color-navy-200: #cedbe9;
+  --color-navy-300: #a9c1da;
+  --color-navy-400: #7e9ec8;
+  --color-navy-500: #587ab2;
+  --color-navy-600: #435e93;
+  --color-navy-700: #364b77;
+  --color-navy-800: #1f2f51;
+  --color-navy-900: #0f182c; /* Core Premium Deep Navy */
+  --color-navy-950: #0a1120;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-gold-500) transparent;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #fafbfc;
+  color: #1f2937;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold-500);
+  outline-offset: 3px;
+}
+
+/* Headings use the sans font; the serif italic is kept for accent words */
+.font-heading {
+  font-family: var(--font-sans);
+  letter-spacing: -0.025em;
+}
+
+.font-body {
+  font-family: var(--font-sans);
+}
+
+.font-accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* The few building blocks the pages share, so buttons, labels and cards look the same everywhere */
+@layer components {
+  .btn {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98];
+  }
+  .btn-sm {
+    @apply px-5 py-2.5;
+  }
+  .btn-lg {
+    @apply px-8 py-4 text-base;
+  }
+  .btn-primary {
+    @apply bg-gold-500 text-navy-950 shadow-sm hover:bg-gold-400 hover:shadow-lg hover:shadow-gold-500/25;
+  }
+  .btn-outline-dark {
+    @apply border border-white/25 text-white hover:border-white/40 hover:bg-white/10;
+  }
+
+  /* Small label above a heading */
+  .eyebrow {
+    @apply inline-flex items-center text-sm font-medium text-gold-700;
+  }
+  .eyebrow-dark {
+    @apply text-gold-300;
+  }
+
+  .section-title {
+    @apply text-3xl font-bold tracking-tight text-balance text-navy-950 md:text-4xl lg:text-5xl;
+  }
+  .section-lead {
+    @apply text-base leading-relaxed text-slate-600 md:text-lg;
+  }
+
+  .card {
+    @apply rounded-2xl bg-white shadow-sm ring-1 ring-slate-900/5 transition duration-300 hover:-translate-y-1 hover:shadow-xl;
+  }
+}
+
+/* Slow zoom on each home page photo while it is on screen */
+@keyframes hero-zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.1);
+  }
+}
+
+.animate-hero-zoom {
+  animation: hero-zoom 10s ease-out forwards;
+}
+
+/* Ripple around the pin of the place on show */
+@keyframes pin-ping {
+  from {
+    transform: scale(0.6);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+.animate-pin-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pin-ping 1.8s ease-out infinite;
+}
+
+/* The district of the place on show breathes: its gold fill and edge swell and fade */
+@keyframes district-glow {
+  0%,
+  100% {
+    fill-opacity: 0.26;
+    stroke-opacity: 0.7;
+  }
+  50% {
+    fill-opacity: 0.46;
+    stroke-opacity: 1;
+  }
+}
+
+.animate-district-glow {
+  animation: district-glow 2.6s ease-in-out infinite;
+}
+
+/* Light running along the line to the place on show (the path is 1 long, so a dash of 0.12 slides along it) */
+@keyframes connector-flow {
+  to {
+    stroke-dashoffset: -1;
+  }
+}
+
+.animate-connector-flow {
+  animation: connector-flow 1.6s linear infinite;
+}
+
+/* Each page fades in once its content is drawn. Opacity only: a transform here would shift the fixed header and WhatsApp button. */
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+#applet-viewport {
+  animation: page-in 0.4s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
