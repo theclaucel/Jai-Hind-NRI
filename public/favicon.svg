@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Jai Hind NRI Properties</title>
+  <rect width="64" height="64" rx="12" fill="#0A1120"/>
+  <g fill="none" stroke="#C5A880" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m32 8 21 8v14c0 12-8 21-21 26C19 51 11 42 11 30V16Z"/>
+    <path d="m21 31 11-9 11 9m-19-2v12h16V29"/>
+  </g>
+</svg>

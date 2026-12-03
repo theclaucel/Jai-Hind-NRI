@@ -1,0 +1,13 @@
+# One address for each page: the .html versions go to the clean address (read by Netlify and Cloudflare Pages, which serve /about from about.html)
+/index.html / 301
+/about.html /about 301
+/ourworks.html /ourworks 301
+/works.html /ourworks 301
+/works /ourworks 301
+/contact.html /contact 301
+/services/new-construction.html /services/new-construction 301
+/services/other-services.html /services/other-services 301
+/services/property-management.html /services/property-management 301
+/services/renovation-repair.html /services/renovation-repair 301
+
+
